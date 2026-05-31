@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Plutokratie — Aufstieg zur Macht</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Kopfzeile mit Kennzahlen -->
+    <header id="topbar">
+      <div class="brand">
+        <span class="logo">♚</span>
+        <div>
+          <h1>PLUTOKRATIE</h1>
+          <span class="subtitle">Aufstieg zur Macht</span>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="stat" title="Dein flüssiges Kapital">
+          <span class="stat-label">Vermögen</span>
+          <span class="stat-value" id="stat-money">€0</span>
+        </div>
+        <div class="stat" title="Monatlicher Netto-Cashflow">
+          <span class="stat-label">Cashflow / Mon.</span>
+          <span class="stat-value" id="stat-income">€0</span>
+        </div>
+        <div class="stat" title="Politischer Einfluss — bestimmt Gesetze und Steuern">
+          <span class="stat-label">Einfluss</span>
+          <span class="stat-value" id="stat-influence">0</span>
+        </div>
+        <div class="stat" title="Öffentliches Ansehen — sinkt zu tief, droht die Revolution">
+          <span class="stat-label">Ansehen</span>
+          <span class="stat-value" id="stat-reputation">50%</span>
+        </div>
+        <div class="stat" title="Kontrolle über das Parlament">
+          <span class="stat-label">Macht</span>
+          <span class="stat-value" id="stat-power">0%</span>
+        </div>
+      </div>
+      <div class="time">
+        <div class="date" id="game-date">Jan 2026</div>
+        <button id="btn-advance" class="btn btn-primary">Monat vorrücken ▶</button>
+        <button id="btn-auto" class="btn btn-ghost" title="Automatisch fortschreiten">Auto ⏵</button>
+      </div>
+    </header>
+
+    <!-- Reiternavigation -->
+    <nav id="tabs">
+      <button class="tab active" data-tab="empire">🏭 Imperium</button>
+      <button class="tab" data-tab="market">📈 Börse</button>
+      <button class="tab" data-tab="politics">🏛️ Politik</button>
+      <button class="tab" data-tab="log">📜 Chronik</button>
+    </nav>
+
+    <main id="content">
+      <section class="panel active" id="panel-empire"></section>
+      <section class="panel" id="panel-market"></section>
+      <section class="panel" id="panel-politics"></section>
+      <section class="panel" id="panel-log"></section>
+    </main>
+
+    <!-- Ereignis-Overlay -->
+    <div id="overlay" class="overlay hidden">
+      <div class="modal" id="modal">
+        <h2 id="modal-title">Ereignis</h2>
+        <p id="modal-body"></p>
+        <div id="modal-actions" class="modal-actions"></div>
+      </div>
+    </div>
+  </div>
+
+  <footer id="footer">
+    <button id="btn-new" class="btn btn-ghost">Neues Spiel</button>
+    <span class="hint">Ziel: €1 Mrd. Vermögen <em>und</em> 100% Macht — ohne dass dich das Volk stürzt.</span>
+  </footer>
+
+  <script src="game.js"></script>
+</body>
+</html>
